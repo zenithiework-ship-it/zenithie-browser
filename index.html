@@ -245,11 +245,12 @@
                 </div>
               </div>
               <ul>
-                <li>Android: отдельное приложение (APK) — вкладки, история, закладки, темы</li>
+                <li>Android: браузер (APK) и игра Zenithie Flip 3D (APK)</li>
                 <li>iPhone и любой телефон: мобильная веб-версия по Wi‑Fi</li>
                 <li>С телефона можно управлять вкладками на компьютере</li>
               </ul>
               <a class="btn primary" id="dl-apk" href="downloads/Zenithie-Browser-Android.apk" data-remote="https://github.com/zenithiework-ship-it/zenithie-browser/releases/download/v1.0.0/Zenithie-Browser-Android.apk" download style="margin-bottom: 8px">Скачать APK для Android</a>
+              <a class="btn" id="dl-game" href="downloads/Zenithie-Flip-3D-Android.apk" data-remote="https://github.com/zenithiework-ship-it/zenithie-browser/releases/download/v1.0.0/Zenithie-Flip-3D-Android.apk" download style="margin-bottom: 8px">Скачать игру Zenithie Flip 3D (APK)</a>
               <div class="note" style="margin-bottom: 16px">APK без подписи магазина (отладочная подпись): при установке разрешите «Неизвестные источники». Для iPhone отдельного приложения нет.</div>
               <div class="steps">
                 <div class="step"><b>Шаг 1</b><span>Включите «Доступ с телефона» в настройках Zenithie на ПК.</span></div>
@@ -303,6 +304,7 @@
         setRemote(document.getElementById('dl-pc'), '/download/zenithie-setup.exe');
         setRemote(document.getElementById('dl-pc-2'), '/download/zenithie-setup.exe');
         setRemote(document.getElementById('dl-apk'), '/download/zenithie.apk');
+        setRemote(document.getElementById('dl-game'), '/download/zenithie-flip.apk');
       }
 
       document.getElementById('open-mobile').addEventListener('click', () => {
