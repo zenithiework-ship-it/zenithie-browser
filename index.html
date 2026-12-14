@@ -174,7 +174,7 @@
             <h1>Браузер, который<br />работает и на телефоне</h1>
             <p class="lead">Вкладки, история, закладки, расширения, тёмная и светлая темы, свой CSS. С телефона — открывайте страницы на компьютере по Wi‑Fi.</p>
             <div class="cta">
-              <a class="btn primary" id="dl-pc" href="downloads/Zenithie-Browser-Setup-1.0.0.exe" data-remote="https://github.com/zenithiework-ship-it/zenithie-browser/releases/download/v1.0.0/Zenithie-Browser-Setup-1.0.0.exe" download>Скачать для Windows</a>
+              <a class="btn primary" id="dl-pc" href="downloads/Zenithie-Setup.exe" data-remote="https://github.com/zenithiework-ship-it/zenithie-browser/releases/download/v1.0.0/Zenithie-Setup.exe" download>Скачать для Windows</a>
               <a class="btn" href="#download">Версия для телефона</a>
             </div>
             <div class="meta">
@@ -232,7 +232,7 @@
                 <li>Офлайн-работа после установки</li>
                 <li>Без подписи — SmartScreen может спросить подтверждение</li>
               </ul>
-              <a class="btn primary" id="dl-pc-2" href="downloads/Zenithie-Browser-Setup-1.0.0.exe" data-remote="https://github.com/zenithiework-ship-it/zenithie-browser/releases/download/v1.0.0/Zenithie-Browser-Setup-1.0.0.exe" download>Скачать установщик</a>
+              <a class="btn primary" id="dl-pc-2" href="downloads/Zenithie-Setup.exe" data-remote="https://github.com/zenithiework-ship-it/zenithie-browser/releases/download/v1.0.0/Zenithie-Setup.exe" download>Скачать установщик</a>
               <div class="note" id="dl-note">Если файл не скачивается, откройте страницу с компьютера, где лежит установщик.</div>
             </div>
 
@@ -288,24 +288,21 @@
       });
 
       const isGithub = /\.github\.io$/i.test(location.hostname);
+      const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+      const setRemote = (link, url) => {
+        if (!link) return;
+        link.href = url;
+        link.removeAttribute('download');
+      };
+
       if (isGithub) {
         document.querySelectorAll('[data-remote]').forEach((link) => {
-          link.href = link.getAttribute('data-remote');
+          setRemote(link, link.getAttribute('data-remote'));
         });
-      }
-
-      const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-      if (isHttp) {
-        for (const id of ['dl-pc', 'dl-pc-2']) {
-          const link = document.getElementById(id);
-          link.href = '/download/zenithie-setup.exe';
-          link.removeAttribute('download');
-        }
-        const apk = document.getElementById('dl-apk');
-        if (apk) {
-          apk.href = '/download/zenithie.apk';
-          apk.removeAttribute('download');
-        }
+      } else if (isHttp) {
+        setRemote(document.getElementById('dl-pc'), '/download/zenithie-setup.exe');
+        setRemote(document.getElementById('dl-pc-2'), '/download/zenithie-setup.exe');
+        setRemote(document.getElementById('dl-apk'), '/download/zenithie.apk');
       }
 
       document.getElementById('open-mobile').addEventListener('click', () => {
